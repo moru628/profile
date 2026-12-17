@@ -8,6 +8,7 @@ import Project4 from './components/project4/Project4';
 import Project3 from './components/project3/project3';
 import Project2 from './components/project2/Project2';
 import Project1 from './components/project1/Project1';
+import TripMate from './components/TripMate/tripmate';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Header />
       <Home />
       <About />
+      <TripMate />
       <Project4 />
       <Project3 />
       <Project2 />
