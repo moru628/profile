@@ -6,7 +6,7 @@ const Header = () => {
     const [activeNav, setActiveNav] = useState("#home");
 
     useEffect(() => {
-        const sections = ["home", "about", "tripmate", "dataanalyst", "contact"]
+        const sections = ["home", "about", "tripmate", "dataanalyst", "mes", "contact"]
             .map((id) => document.getElementById(id))
             .filter(Boolean);
         let frame = null;
@@ -86,6 +86,13 @@ const Header = () => {
                         </li>
 
                         <li className="nav_item">
+                            <a href="#mes" onClick={() => { setActiveNav('#mes'); showMenu(false); }}
+                               className={activeNav === '#mes' ? 'nav_link active-link' : 'nav_link'}>
+                                <i className="uil uil-apps nav_icon"></i>
+                                MES
+                            </a>
+                        </li>
+                        <li className="nav_item">
                             <a href="#contact" onClick={() => setActiveNav("#contact")} 
                                className={activeNav === "#contact" ? "nav_link active-link" : "nav_link"}>
                                 <i className="uil uil-message nav_icon"></i>
@@ -104,3 +111,4 @@ const Header = () => {
 }
 
 export default Header
+

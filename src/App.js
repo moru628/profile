@@ -11,6 +11,9 @@ import Contact from './components/contact/Contact';
 import TripMate from './components/TripMate/tripmate';
 import Analyst from './components/DataAnalyst/analyst';
 
+import Mes from './components/Mes/mes';
+import IPainfree from './components/IPainfree/ipainfree';
+
 function App() {
   return (
     <>
@@ -19,6 +22,8 @@ function App() {
       <About />
       <TripMate />
       <Analyst />
+      <IPainfree />
+      <Mes />
       {/* <Project4 />
       <Project3 />
       <Project2 />
@@ -29,3 +34,4 @@ function App() {
 }
 
 export default App;
+
