@@ -4,9 +4,9 @@ import './ipainfree.css';
 
 export default function IPainfree() {
   return (
-    <section className="mes container section" id="mes" aria-labelledby="mes-title">
+    <section className="mes container section" id="ipainfree" aria-labelledby="ipainfree-title">
       <header className="mes-heading">
-        <h2 id="mes-title">iPainfree</h2>
+        <h2 id="ipainfree-title">iPainfree</h2>
         <p>Mobile Developer · Enterprise Project · In Production</p>
         {/* <ul className="mes-tags" aria-label="Technologies">
           {['React', 'TypeScript', 'Ant Design'].map(tag => <li key={tag}>{tag}</li>)}

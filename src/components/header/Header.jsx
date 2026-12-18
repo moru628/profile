@@ -6,22 +6,24 @@ const Header = () => {
     const [activeNav, setActiveNav] = useState("#home");
 
     useEffect(() => {
-        const sections = ["home", "about", "tripmate", "dataanalyst", "mes", "contact"]
+        const sections = ["home", "about", "tripmate", "dataanalyst", "ipainfree", "mes", "contact"]
             .map((id) => document.getElementById(id))
             .filter(Boolean);
         let frame = null;
 
         const updateActiveNav = () => {
             frame = null;
-            // Match the CSS offset: desktop navigation is at the top,
-            // while mobile navigation is at the bottom.
-            const offset = parseFloat(getComputedStyle(document.documentElement)
-                .getPropertyValue("--navigation-offset")) || 0;
-            const topOffset = offset * parseFloat(getComputedStyle(document.documentElement).fontSize);
+            // Track the section at the center of the visible content area.
+            const header = document.querySelector('.header');
+            const headerBounds = header?.getBoundingClientRect();
+            const visibleTop = headerBounds?.top === 0 ? headerBounds.bottom : 0;
+            const visibleBottom = headerBounds && headerBounds.top > 0
+                ? headerBounds.top : window.innerHeight;
+            const activationPoint = (visibleTop + visibleBottom) / 2;
             let current = sections[0];
 
             sections.forEach((section) => {
-                if (section.getBoundingClientRect().top <= topOffset + 1) {
+                if (section.getBoundingClientRect().top <= activationPoint) {
                     current = section;
                 }
             });
@@ -86,10 +88,17 @@ const Header = () => {
                         </li>
 
                         <li className="nav_item">
+                            <a href="#ipainfree" onClick={() => { setActiveNav('#ipainfree'); showMenu(false); }}
+                               className={activeNav === '#ipainfree' ? 'nav_link active-link' : 'nav_link'}>
+                                <i className="uil uil-apps nav_icon"></i>
+                                iPainfree
+                            </a>
+                        </li>
+                        <li className="nav_item">
                             <a href="#mes" onClick={() => { setActiveNav('#mes'); showMenu(false); }}
                                className={activeNav === '#mes' ? 'nav_link active-link' : 'nav_link'}>
                                 <i className="uil uil-apps nav_icon"></i>
-                                MES
+                                MES/LIMS
                             </a>
                         </li>
                         <li className="nav_item">

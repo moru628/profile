@@ -25,7 +25,7 @@ const TripMate = () => {
   return (
     <section className="project container section" id='tripmate'>
     <h2 className='section_title'>TripMate</h2>
-    <p className='section_subtitle'>A travel guider</p>
+        <a className='section_subtitle' href='https://tripmate-ai-frontend-6rb7.onrender.com' target='_blank' rel='noopener noreferrer'>https://tripmate-ai-frontend-6rb7.onrender.com</a>
     <Swiper className="project_container"
       spaceBetween={50}
       slidesPerView={1}
