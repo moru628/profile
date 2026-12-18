@@ -1,6 +1,6 @@
 import React from 'react'
 import './about.css'
-import CV from '../../assets/Moru Wang.pdf'
+import CV from '../../assets/agent_cv.pdf'
 import Info from './info'
 
 const About = () => {
@@ -17,7 +17,7 @@ const About = () => {
                 </p>
 
                 <div className="about_button_container">
-                    <a download="" href={CV} className="button button--flex about_button">
+                    <a download="agent_cv.pdf" href={CV} className="button button--flex about_button">
                         Download CV
                         <i className="uil uil-file-download-alt button_icon"></i>
                     </a>
