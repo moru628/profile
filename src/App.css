@@ -101,3 +101,24 @@ img {
     margin-right: 20px;
   }
 }
+/* Reserve one visible page per module and account for the fixed navigation. */
+:root {
+  --navigation-offset: 3rem;
+}
+
+section.section {
+  min-height: calc(100vh - var(--navigation-offset));
+  min-height: calc(100dvh - var(--navigation-offset));
+  scroll-margin-top: var(--navigation-offset);
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --navigation-offset: 0px;
+  }
+
+  section.section {
+    min-height: calc(100vh - 50px);
+    min-height: calc(100dvh - 50px);
+  }
+}

@@ -23,9 +23,9 @@ const Analyst = () => {
   }, [preview]);
 
   return (
-    <section className="project container section" id='project4'>
-    <h2 className='section_title'>Data Analyst</h2>
-    <p className='section_subtitle'>https://data-analyst-frontend.onrender.com</p>
+    <section className="project container section" id='dataanalyst'>
+    <h2 className='section_title'>Olist Business Intelligence</h2>
+    <a className='section_subtitle' href='https://data-analyst-frontend.onrender.com' target='_blank' rel='noopener noreferrer'>https://data-analyst-frontend.onrender.com</a>
     <Swiper className="project_container"
       spaceBetween={50}
       slidesPerView={1}

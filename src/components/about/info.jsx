@@ -4,21 +4,24 @@ const info = () => {
   return (
     <div className="about_info grid">
         <div className="about_box">
-            <i class='bx bx-award about_icon'></i>
+            <i className='bx bx-briefcase-alt about_icon' aria-hidden="true"></i>
+            <h3 className="about_title">Experience</h3>
+            <span className="about_subtitle">1+ Years</span>
+            <span className="about_subtitle">Front-end Development</span>
+        </div>
+
+        <div className="about_box">
+            <i className='bx bx-brain about_icon' aria-hidden="true"></i>
+            <h3 className="about_title">AI Projects</h3>
+            <span className="about_subtitle">2 Projects</span>
+            <span className="about_subtitle">End-to-End AI Applications</span>
+        </div>
+
+        <div className="about_box">
+            <i className='bx bxs-graduation about_icon' aria-hidden="true"></i>
             <h3 className="about_title">Education</h3>
-            <span className="about_subtitle">Master degree</span>
-        </div>
-
-        <div className="about_box">
-            <i class='bx bx-briefcase-alt about_icon'></i>
-            <h3 className="about_title">Project</h3>
-            <span className="about_subtitle">TodoApp</span>
-        </div>
-
-        <div className="about_box">
-            <i class='bx bx-book-open about_icon'></i>
-            <h3 className="about_title">Major</h3>
-            <span className="about_subtitle">Interactive digital media</span>
+            <span className="about_subtitle">MSc Degree</span>
+            <span className="about_subtitle">Trinity College Dublin</span>
         </div>
     </div>
   )

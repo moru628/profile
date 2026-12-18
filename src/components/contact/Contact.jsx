@@ -1,19 +1,34 @@
 import React from 'react'
 import './contact.css'
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 const Contact = () => {
     const form = useRef();
+    const sending = useRef(false);
+    const [status, setStatus] = useState('idle');
+    const [feedback, setFeedback] = useState('');
 
-    const sendEmail = (e) => {
+    const sendEmail = async (e) => {
       e.preventDefault();
-  
-      emailjs
-        .sendForm('service_topjzxh', 'template_ri7dqno', form.current, {
+      if (sending.current) return;
+      const submittedForm = form.current;
+      sending.current = true;
+      setStatus('sending');
+      setFeedback('');
+      try {
+        await emailjs.sendForm('service_topjzxh', 'template_ri7dqno', submittedForm, {
           publicKey: 'RuVdQInmXLG_IMjcj',
-        })
-        
-        e.target.reset();
+        });
+        submittedForm.reset();
+        setStatus('success');
+        setFeedback('Message sent successfully. Thank you!');
+      } catch (error) {
+        console.error('EmailJS send failed:', error);
+        setStatus('error');
+        setFeedback('Unable to send your message. Please try again or email wangmo@tcd.ie directly.');
+      } finally {
+        sending.current = false;
+      }
     };
   return (
     <section className="contact section" id='contact'>
@@ -31,7 +46,7 @@ const Contact = () => {
                         <h3 className="contact_card-title">Email</h3>
                         <span className="contact_card-data">wangmo@tcd.ie</span>
 
-                        <p className="contact_button">Write me{" "} <i className="bx bx-right-arrow-alt contact_button-icon"></i></p>
+                        <a href="mailto:wangmo@tcd.ie" className="contact_button">Write me{" "} <i className="bx bx-right-arrow-alt contact_button-icon"></i></a>
                     </div>
 
                     <div className="contact_card">
@@ -60,24 +75,25 @@ const Contact = () => {
                 <form ref={form} onSubmit={sendEmail}className="contact_form">
                     <div className="contact_form-div">
                         <label className="contact_form-tag">Name</label>
-                        <input type="text" name='name' className='contact_form-input'
+                        <input type="text" name='name' required disabled={status === 'sending'} className='contact_form-input'
                         placeholder='Write your name'/>
                     </div>
 
                     <div className="contact_form-div">
                         <label className="contact_form-tag">Mail</label>
-                        <input type="email" name='email' className='contact_form-input'
+                        <input type="email" name='email' required disabled={status === 'sending'} className='contact_form-input'
                         placeholder='Insert your Email'/>
                     </div>
 
                     <div className="contact_form-div contact_form-area">
                         <label className="contact_form-tag">Message</label>
-                        <textarea name="message" cols="30" rows="10" className='contact_form-input' placeholder='write your message'></textarea>
+                        <textarea name="message" required disabled={status === 'sending'} cols="30" rows="10" className='contact_form-input' placeholder='write your message'></textarea>
                     </div>
-                    <button href="#contact" className="button button--flex contact_button-send">
-                    Send Message
+                    <button type="submit" disabled={status === 'sending'} className="button button--flex contact_button-send">
+                        {status === 'sending' ? 'Sending...' : 'Send Message'}
                     <i className="uil uil-message button_icon"></i>
                     </button>
+                    <p className="contact_feedback" role="status" aria-live="polite">{feedback}</p>
                 </form>
             </div>
         </div>

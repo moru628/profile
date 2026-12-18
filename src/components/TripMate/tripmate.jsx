@@ -23,7 +23,7 @@ const TripMate = () => {
   }, [preview]);
 
   return (
-    <section className="project container section" id='project4'>
+    <section className="project container section" id='tripmate'>
     <h2 className='section_title'>TripMate</h2>
     <p className='section_subtitle'>A travel guider</p>
     <Swiper className="project_container"

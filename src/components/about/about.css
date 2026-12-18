@@ -43,7 +43,7 @@
 }
 
 .about_box {
-    width: 180px;
+    min-width: 0;
     background-color: #f5f5f5;
     border: 1px solid rgba(0,0,0,0.1);
     border-radius: 0.75rem;
@@ -64,8 +64,14 @@
 }
 
 .about_subtitle{
+    display: block;
+    line-height: 1.5;
     font-size: 12px;
     color: grey;
+}
+
+.about_subtitle + .about_subtitle {
+    margin-top: 6px;
 }
 
 .about_button_container {

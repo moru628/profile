@@ -13,7 +13,7 @@ const About = () => {
             <div className="about_data">
                 <Info />
                 <p className="about_description">
-                    I am a graduated student of Trinity College Dublin with strong passion on Web development. I've worked on many group projects during my studing. With a solid foundation in front-end and back-end technologies, I continuously enhance my skills and keep updating with the latest industry trends. I am a quick learner and outgoing communicator, focused on creating impactful application that meet user's needs.
+                    I'm a software engineer with over a year of professional front-end development experience. Currently, I focus on building AI agents, multi-agent systems, and LLM-powered applications using technologies such as LangChain, LangGraph, RAG, and MCP, I enjoy building end-to-end AI solutions that combine intelligent automation with user experiences.
                 </p>
 
                 <div className="about_button_container">
