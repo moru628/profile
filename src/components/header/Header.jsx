@@ -28,34 +28,18 @@ const Header = () => {
                         </li>
 
                         <li className="nav_item">
-                            <a href="#project4"  onClick={() => setActiveNav("#project4")} 
-                               className={activeNav === "#project4" ? "nav_link active-link" : "nav_link"}>
+                            <a href="#project4"  onClick={() => setActiveNav("#TripMate")} 
+                               className={activeNav === "#TripMate" ? "nav_link active-link" : "nav_link"}>
                                 <i className="uil uil-user nav_icon"></i>
-                                Project1
+                                TripMate
                             </a>
                         </li>
 
                         <li className="nav_item">
-                            <a href="#project3"  onClick={() => setActiveNav("#project3")} 
-                               className={activeNav === "#project3" ? "nav_link active-link" : "nav_link"}>
+                            <a href="#project4"  onClick={() => setActiveNav("#DataAnalyst")} 
+                               className={activeNav === "#DataAnalyst" ? "nav_link active-link" : "nav_link"}>
                                 <i className="uil uil-user nav_icon"></i>
-                                Project2
-                            </a>
-                        </li>
-
-                        <li className="nav_item">
-                            <a href="#project2"  onClick={() => setActiveNav("#project2")} 
-                               className={activeNav === "#project2" ? "nav_link active-link" : "nav_link"}>
-                                <i className="uil uil-user nav_icon"></i>
-                                Project3
-                            </a>
-                        </li>
-
-                        <li className="nav_item">
-                            <a href="#project1"  onClick={() => setActiveNav("#project1")} 
-                               className={activeNav === "#project1" ? "nav_link active-link" : "nav_link"}>
-                                <i className="uil uil-user nav_icon"></i>
-                                Project4
+                                DataAnalyst
                             </a>
                         </li>
 
